@@ -1,0 +1,884 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>English Quiz — Grammar & Vocabulary</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #0e0f11;
+    --surface: #16181c;
+    --surface2: #1e2026;
+    --border: rgba(255,255,255,0.07);
+    --border-hover: rgba(255,255,255,0.14);
+    --text: #f0f0ef;
+    --muted: #888;
+    --accent: #7c6af7;
+    --accent-light: rgba(124,106,247,0.12);
+    --accent-border: rgba(124,106,247,0.4);
+    --success: #4ade80;
+    --success-bg: rgba(74,222,128,0.1);
+    --success-border: rgba(74,222,128,0.35);
+    --danger: #f87171;
+    --danger-bg: rgba(248,113,113,0.1);
+    --danger-border: rgba(248,113,113,0.35);
+    --warning: #fbbf24;
+    --radius: 14px;
+    --radius-sm: 8px;
+    --shadow: 0 1px 3px rgba(0,0,0,0.4), 0 8px 24px rgba(0,0,0,0.2);
+  }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* Ambient glow background */
+  body::before {
+    content: '';
+    position: fixed;
+    top: -20%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 800px;
+    height: 500px;
+    background: radial-gradient(ellipse, rgba(124,106,247,0.08) 0%, transparent 70%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .container {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 0 1.5rem 4rem;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* Header */
+  .header {
+    padding: 3rem 0 2.5rem;
+    text-align: center;
+    animation: fadeDown 0.6s ease both;
+  }
+
+  .header-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--accent);
+    background: var(--accent-light);
+    border: 1px solid var(--accent-border);
+    padding: 5px 14px;
+    border-radius: 100px;
+    margin-bottom: 1.25rem;
+    font-weight: 500;
+  }
+
+  h1 {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(2rem, 5vw, 2.8rem);
+    font-weight: 400;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    color: var(--text);
+    margin-bottom: 0.75rem;
+  }
+
+  h1 em {
+    font-style: italic;
+    color: var(--accent);
+  }
+
+  .header-sub {
+    color: var(--muted);
+    font-size: 15px;
+    font-weight: 300;
+  }
+
+  /* Tab Navigation */
+  .tabs {
+    display: flex;
+    gap: 6px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 5px;
+    margin-bottom: 2rem;
+    animation: fadeUp 0.6s 0.1s ease both;
+  }
+
+  .tab {
+    flex: 1;
+    padding: 10px 14px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--muted);
+    background: transparent;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .tab:hover { color: var(--text); background: var(--surface2); }
+
+  .tab.active {
+    color: var(--text);
+    background: var(--surface2);
+    box-shadow: 0 1px 4px rgba(0,0,0,0.3);
+  }
+
+  /* Stats bar */
+  .stats-bar {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 2rem;
+    animation: fadeUp 0.6s 0.15s ease both;
+  }
+
+  .stat-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 14px 16px;
+    text-align: center;
+  }
+
+  .stat-label {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--muted);
+    margin-bottom: 4px;
+  }
+
+  .stat-value {
+    font-size: 22px;
+    font-weight: 600;
+    color: var(--text);
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Progress */
+  .progress-wrap {
+    height: 3px;
+    background: var(--surface2);
+    border-radius: 100px;
+    overflow: hidden;
+    margin-bottom: 2rem;
+    animation: fadeUp 0.6s 0.2s ease both;
+  }
+
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--accent), #a78bfa);
+    border-radius: 100px;
+    transition: width 0.5s cubic-bezier(0.34,1.56,0.64,1);
+    width: 0%;
+  }
+
+  /* Results banner */
+  .results-banner {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1.75rem 2rem;
+    margin-bottom: 2rem;
+    display: none;
+    animation: popIn 0.4s cubic-bezier(0.34,1.56,0.64,1) both;
+  }
+
+  .results-banner.visible { display: block; }
+
+  .results-score {
+    font-family: 'DM Serif Display', serif;
+    font-size: 3.5rem;
+    font-weight: 400;
+    letter-spacing: -0.03em;
+    margin-bottom: 0.5rem;
+  }
+
+  .results-label {
+    font-size: 13px;
+    color: var(--muted);
+  }
+
+  .results-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-top: 1.25rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--border);
+  }
+
+  .result-item-label { font-size: 12px; color: var(--muted); margin-bottom: 2px; }
+  .result-item-value { font-size: 18px; font-weight: 500; }
+
+  /* Questions */
+  .questions { animation: fadeUp 0.6s 0.25s ease both; }
+
+  .question-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1.5rem;
+    margin-bottom: 1rem;
+    transition: border-color 0.3s ease;
+    animation: fadeUp 0.5s ease both;
+  }
+
+  .question-card.correct { border-color: var(--success-border); }
+  .question-card.incorrect { border-color: var(--danger-border); }
+
+  .q-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 1rem;
+  }
+
+  .q-number {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--muted);
+    flex-shrink: 0;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .question-card.correct .q-number { background: var(--success-bg); border-color: var(--success-border); color: var(--success); }
+  .question-card.incorrect .q-number { background: var(--danger-bg); border-color: var(--danger-border); color: var(--danger); }
+
+  .q-text {
+    font-size: 15px;
+    font-weight: 400;
+    color: var(--text);
+    line-height: 1.55;
+    flex: 1;
+  }
+
+  .options {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+  }
+
+  .option-btn {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    padding: 11px 15px;
+    background: transparent;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    text-align: left;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .option-btn::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: white;
+    opacity: 0;
+    transition: opacity 0.15s;
+  }
+
+  .option-btn:hover:not(:disabled) {
+    border-color: var(--border-hover);
+    background: var(--surface2);
+  }
+
+  .option-btn:active:not(:disabled) { transform: scale(0.99); }
+
+  .option-btn.selected:not(.show-result) {
+    border-color: var(--accent-border);
+    background: var(--accent-light);
+    color: var(--text);
+  }
+
+  .option-btn.show-result.is-correct {
+    border-color: var(--success-border);
+    background: var(--success-bg);
+  }
+
+  .option-btn.show-result.is-wrong {
+    border-color: var(--danger-border);
+    background: var(--danger-bg);
+    opacity: 0.7;
+  }
+
+  .option-btn.show-result.not-selected-correct {
+    border-color: var(--success-border);
+    background: var(--success-bg);
+  }
+
+  .option-btn:disabled { cursor: default; }
+
+  .opt-label {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    background: var(--surface2);
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--muted);
+    flex-shrink: 0;
+    transition: all 0.2s;
+  }
+
+  .selected .opt-label { background: var(--accent); color: white; }
+  .show-result.is-correct .opt-label { background: var(--success); color: #000; }
+  .show-result.is-wrong .opt-label { background: var(--danger); color: #000; }
+  .show-result.not-selected-correct .opt-label { background: var(--success); color: #000; }
+
+  .opt-text { flex: 1; }
+
+  .opt-icon {
+    margin-left: auto;
+    font-size: 16px;
+    opacity: 0;
+    transition: opacity 0.2s;
+  }
+
+  .show-result .opt-icon { opacity: 1; }
+
+  /* Buttons */
+  .btn-row {
+    display: flex;
+    gap: 10px;
+    margin-top: 2rem;
+    animation: fadeUp 0.6s 0.3s ease both;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 13px 28px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    border: none;
+  }
+
+  .btn:active { transform: scale(0.98); }
+
+  .btn-primary {
+    background: var(--accent);
+    color: white;
+    flex: 1;
+  }
+
+  .btn-primary:hover { background: #6d5de6; }
+  .btn-primary:disabled { opacity: 0.4; cursor: not-allowed; transform: none; }
+
+  .btn-ghost {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    color: var(--muted);
+    padding: 13px 20px;
+  }
+
+  .btn-ghost:hover { color: var(--text); border-color: var(--border-hover); }
+
+  /* Feedback pill */
+  .feedback-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    font-weight: 500;
+    padding: 5px 12px;
+    border-radius: 100px;
+    margin-top: 10px;
+    opacity: 0;
+    transform: translateY(4px);
+    transition: all 0.3s ease;
+  }
+
+  .feedback-pill.show { opacity: 1; transform: translateY(0); }
+  .feedback-pill.correct { background: var(--success-bg); color: var(--success); }
+  .feedback-pill.incorrect { background: var(--danger-bg); color: var(--danger); }
+
+  /* Exercise type badge */
+  .ex-type {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--muted);
+    margin-bottom: 0.5rem;
+    font-weight: 500;
+  }
+
+  /* Animations */
+  @keyframes fadeDown {
+    from { opacity: 0; transform: translateY(-16px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(16px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes popIn {
+    from { opacity: 0; transform: scale(0.95); }
+    to { opacity: 1; transform: scale(1); }
+  }
+
+  @keyframes pulse {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(124,106,247,0.4); }
+    50% { box-shadow: 0 0 0 6px rgba(124,106,247,0); }
+  }
+
+  /* Confetti canvas */
+  #confetti-canvas {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    pointer-events: none;
+    z-index: 999;
+  }
+
+  /* Footer */
+  .footer {
+    text-align: center;
+    padding: 2rem 0 0;
+    font-size: 12px;
+    color: var(--muted);
+    border-top: 1px solid var(--border);
+    margin-top: 3rem;
+  }
+
+  /* Scrollbar */
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: var(--bg); }
+  ::-webkit-scrollbar-thumb { background: var(--surface2); border-radius: 3px; }
+
+  /* Mobile */
+  @media (max-width: 600px) {
+    .tabs { flex-direction: column; }
+    .tab { text-align: left; }
+    .stats-bar { grid-template-columns: 1fr 1fr 1fr; }
+    .stat-value { font-size: 18px; }
+    .results-grid { grid-template-columns: 1fr 1fr; }
+    h1 { font-size: 1.9rem; }
+  }
+</style>
+</head>
+<body>
+<canvas id="confetti-canvas"></canvas>
+
+<div class="container">
+  <header class="header">
+    <div class="header-badge">✦ Practice Test</div>
+    <h1>English <em>Grammar</em><br>& Vocabulary</h1>
+    <p class="header-sub">Exercises 6, 7, 8 & 9 — 80 questions total</p>
+  </header>
+
+  <div class="tabs" id="tabBar"></div>
+
+  <div class="stats-bar">
+    <div class="stat-card">
+      <div class="stat-label">Questions</div>
+      <div class="stat-value" id="totalCount">—</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Answered</div>
+      <div class="stat-value" id="answeredCount">0</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Remaining</div>
+      <div class="stat-value" id="remainingCount">—</div>
+    </div>
+  </div>
+
+  <div class="progress-wrap">
+    <div class="progress-fill" id="progressFill"></div>
+  </div>
+
+  <div class="results-banner" id="resultsBanner">
+    <div class="results-label">Your score</div>
+    <div class="results-score" id="resultsScore">—</div>
+    <div class="results-grid">
+      <div>
+        <div class="result-item-label">Correct</div>
+        <div class="result-item-value" id="resCorrect" style="color:var(--success)">—</div>
+      </div>
+      <div>
+        <div class="result-item-label">Wrong</div>
+        <div class="result-item-value" id="resWrong" style="color:var(--danger)">—</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="questions" id="questionsArea"></div>
+
+  <div class="btn-row">
+    <button class="btn btn-ghost" id="resetBtn" onclick="resetQuiz()">↺ Reset</button>
+    <button class="btn btn-primary" id="submitBtn" disabled onclick="submitQuiz()">Check Answers</button>
+  </div>
+
+  <footer class="footer">
+    English Grammar & Vocabulary Quiz · Exercises 6–9
+  </footer>
+</div>
+
+<script>
+const DATA = {
+  "Ex 6 & 7: Grammar": [
+    { q: "John asked me ______ in English.", opts: ["what that word mean","that what word meant","what did that word mean","what that word meant"], a: 3 },
+    { q: "The mother told her son ______ so impolitely.", opts: ["not behave","not to behave","don't behave","to not behave"], a: 1 },
+    { q: "She said I ______ an angel.", opts: ["am","was","will be","were"], a: 1 },
+    { q: "Laura said she had worked on the assignment since ______.", opts: ["yesterday","the day before","last week","two days ago"], a: 1 },
+    { q: "John asked me ______ interested in any kind of sports.", opts: ["if am I","if I am","was I","if I was"], a: 3 },
+    { q: "John asked me ______ that film the night before.", opts: ["that I saw","had I seen","if I had seen","that had I seen"], a: 2 },
+    { q: "Peter said that he had lived in London four years ______.", opts: ["ago","before","earlier","past"], a: 1 },
+    { q: "The teacher told Joe ______.", opts: ["to stop talking","stop talking","stopped talking","stopping talking"], a: 0 },
+    { q: "She said she ______ very tired the night before.", opts: ["was","is","will be","had been"], a: 3 },
+    { q: "Emily said that her teacher ______ to London.", opts: ["will go","went","would go","has gone"], a: 2 },
+    { q: "She told the boys ______ on the grass.", opts: ["to not play","not playing","don't play","not to play"], a: 3 },
+    { q: "She asked ______.", opts: ["where was her umbrella","where her umbrella was","where her umbrella is","where is her umbrella"], a: 1 },
+    { q: "She asked me ______ my holidays ______.", opts: ["where I spent / the previous year","where did I spend / last year","where I spend / this year","where spent I / the year before"], a: 0 },
+    { q: "He advised ______ too far.", opts: ["her don't go","her not go","her not to go","her to not go"], a: 2 },
+    { q: "The scientist said the earth ______.", opts: ["goes around","went around","will go around","was going around"], a: 0 },
+    { q: "We ______ Dorothy since last Saturday.", opts: ["didn't see","haven't seen","don't see","hadn't seen"], a: 1 },
+    { q: "The train ______ half an hour ago.", opts: ["left","has left","leaves","had left"], a: 0 },
+    { q: "Christopher Columbus ______ America more than 500 years ago.", opts: ["discovered","invented","found","created"], a: 0 },
+    { q: "I ______ to New York three times this year.", opts: ["have been","went","have gone","go"], a: 0 },
+    { q: "Our industrial output ______ from $2 million in 2002 to $4 million this year.", opts: ["rose","risen","raise","has risen"], a: 3 },
+    { q: "It is raining heavily with rolls of thunder. We ______ such a terrible thunderstorm.", opts: ["never saw","didn't see","have never seen","don't see"], a: 2 },
+    { q: "I haven't met him again since we ______ school ten years ago.", opts: ["left","leave","had left","have left"], a: 0 },
+    { q: "Since ______ nothing for him.", opts: ["he left - heard","he left - have heard","he has left - heard","he leaves - hear"], a: 1 },
+    { q: "For the last 20 years, we ______ significant changes in the world of science and technology.", opts: ["witnessed","have witnessed","witness","had witnessed"], a: 1 },
+    { q: "Mary has been financially independent since she ______ to work.", opts: ["went out","goes out","has gone out","had gone out"], a: 0 },
+    { q: "I ______ such a big tree fire before.", opts: ["have never seen","never saw","had never seen","never see"], a: 0 },
+    { q: '"Why are your hands so dirty?" — "Because I ______ on my car."', opts: ["worked","have been working","was working","work"], a: 1 },
+    { q: "I haven't ______ decided where to go on holiday.", opts: ["yet","already","just","never"], a: 0 },
+    { q: "We ______ any interesting films lately.", opts: ["didn't see","haven't seen","don't see","hadn't seen"], a: 1 },
+    { q: "Eric ______ a flat yet so he's still living with his parents.", opts: ["found","has found","didn't find","hasn't found"], a: 3 },
+  ],
+  "Ex 7: Vocabulary": [
+    { q: "When I'm on holiday, I prefer going to places like mountainous areas with ______ scenery.", opts: ["touristy","tourists","spectacular","tourist"], a: 2 },
+    { q: "The town is full ______ markets selling fish, local food and crafts.", opts: ["with","of","for","on"], a: 1 },
+    { q: "Passengers must ______ their seat belts when the plane is taking off and landing.", opts: ["wear","put","dress","hang"], a: 0 },
+    { q: "It was pouring ______ rain and it was getting dark that night.", opts: ["of","off","out","over"], a: 2 },
+    { q: "The next day it was still raining so we all decided to ______ the train home.", opts: ["get","catch","ride","take"], a: 3 },
+    { q: "The airport was extremely ______ and nobody noticed that old man.", opts: ["empty","quiet","crowded","clean"], a: 2 },
+    { q: "Don't panic if you don't understand ______ that someone has said.", opts: ["anything","something","nothing","everything"], a: 0 },
+    { q: "Most of the museums that I visited were amazing, but this one was quite small and not very ______.", opts: ["interesting","impressive","boring","useful"], a: 1 },
+    { q: "Don't worry! I've ______ you two seats near the middle of the plane.", opts: ["booked","arranged","bought","sold"], a: 1 },
+    { q: "Last week we went to the ______ where we had fun in swimming pools.", opts: ["water park","amusement park","zoo","park"], a: 0 },
+    { q: "They had bought a huge barn with some large land and planned to turn it into a ______.", opts: ["palace","hotel","restaurant","shop"], a: 0 },
+    { q: "They discovered the ______ of the ancient city near our town.", opts: ["remains","relics","ruins","rubble"], a: 2 },
+    { q: "The tour guide drove us through the ______, and we could watch wild animals moving freely.", opts: ["zoo","national park","safari park","forest"], a: 2 },
+    { q: "I like going to castles and other ______ buildings where I can learn about the past.", opts: ["historic","historical","history","historian"], a: 0 },
+    { q: "My grandfather enjoys listening to ______ music.", opts: ["history","historic","historian","historical"], a: 3 },
+    { q: "When she got there, she had to fight for reform and take one ______ risk.", opts: ["care","careless","careful","carefully"], a: 1 },
+    { q: "I called several travel ______ to compare prices before I booked a cruise.", opts: ["agencies","agents","agency","agent"], a: 0 },
+    { q: "He fell and sprained his ______, so he couldn't take part in last football match.", opts: ["wrist","ankle","knee","shoulder"], a: 1 },
+    { q: "On the plane the ______ brought me a bottle of mineral water.", opts: ["pilot","co-pilot","steward","flight attendant"], a: 3 },
+    { q: "You have to ______ an hour before the plane takes off.", opts: ["check out","check in","check up","check on"], a: 1 },
+    { q: "I was so nervous about flying that I left my bag in the ______.", opts: ["arrival lounge","waiting room","departure lounge","terminal"], a: 2 },
+    { q: "We'll join ______ with the other groups later.", opts: ["to","with","for","in"], a: 0 },
+    { q: "We were stuck in a traffic jam on the motorway for hours as there were ______ there.", opts: ["roadworks","accidents","crowds","cars"], a: 0 },
+    { q: "To remember the journeys he's had, Tim always makes diary ______ when he's on the go.", opts: ["notes","writings","entries","books"], a: 2 },
+    { q: "There's a long ______ for the toilets and I don't think I can wait any longer!", opts: ["line","row","queue","chain"], a: 2 },
+    { q: "If the screen is a little too dark, you can ______ its brightness in Settings.", opts: ["change","adjust","fix","set"], a: 1 },
+    { q: "Passengers were told to ______ as the plane was ready for take-off.", opts: ["fasten","tie","bind","stick"], a: 0 },
+    { q: "Technology has ______ the way work is done.", opts: ["changed","turned","transformed","made"], a: 2 },
+    { q: "Connor lost his boarding ______ at the airport and they had to issue him a new one.", opts: ["ticket","pass","card","paper"], a: 1 },
+    { q: "There is free buffet in the departure ______. Why don't we try it out?", opts: ["hall","terminal","area","lounge"], a: 3 },
+  ],
+  "Ex 8: Synonyms": [
+    { q: "Choose the closest synonym for 'traditional'.", opts: ["conventional","modern","old-fashioned","usual"], a: 0 },
+    { q: "Choose the closest synonym for 'wonderful hospitality'.", opts: ["friendliness","rudeness","wealth","generosity"], a: 0 },
+    { q: "Choose the closest synonym for 'address the problem'.", opts: ["solve","ignore","create","discuss"], a: 0 },
+    { q: "Choose the closest synonym for 'give chapter and verse'.", opts: ["details","generalities","secrets","summaries"], a: 0 },
+    { q: "Choose the closest synonym for 'burn the midnight oil'.", opts: ["study late at night","sleep soundly","relax","work during the day"], a: 0 },
+    { q: "Choose the closest synonym for 'frightened'.", opts: ["scared","brave","calm","excited"], a: 0 },
+    { q: "Choose the closest synonym for 'compensated for'.", opts: ["made up for","caused","ignored","punished"], a: 0 },
+    { q: "Choose the closest synonym for 'handicapped'.", opts: ["disabled","healthy","strong","gifted"], a: 0 },
+    { q: "Choose the closest synonym for 'come across'.", opts: ["met by chance","deliberately seek","avoid","plan to meet"], a: 0 },
+    { q: "Choose the closest synonym for 'isolated'.", opts: ["remote","connected","crowded","central"], a: 0 },
+  ],
+  "Ex 9: Antonyms": [
+    { q: "Choose the closest antonym for 'contaminated'.", opts: ["polluted","dirty","purified","mixed"], a: 2 },
+    { q: "Choose the closest antonym for 'impressive'.", opts: ["ordinary","amazing","remarkable","memorable"], a: 0 },
+    { q: "Choose the closest antonym for 'out of the blue'.", opts: ["expectedly","suddenly","surprisingly","unexpectedly"], a: 0 },
+    { q: "Choose the closest antonym for 'peaceful'.", opts: ["busy","calm","quiet","tranquil"], a: 0 },
+    { q: "Choose the closest antonym for 'untrustworthy'.", opts: ["reliable","dishonest","suspicious","deceitful"], a: 0 },
+    { q: "Choose the closest antonym for 'departure'.", opts: ["arrival","going","leaving","exit"], a: 0 },
+    { q: "Choose the closest antonym for 'make money'.", opts: ["spend money","earn money","save money","lose money"], a: 0 },
+    { q: "Choose the closest antonym for 'popular'.", opts: ["unpopular","liked","common","famous"], a: 0 },
+    { q: "Choose the closest antonym for 'experienced'.", opts: ["inexperienced","skilled","knowledgeable","expert"], a: 0 },
+    { q: "Choose the closest antonym for 'peaceful' (2nd).", opts: ["noisy","calm","quiet","serene"], a: 0 },
+  ]
+};
+
+const LABELS = ['A','B','C','D'];
+let currentEx = Object.keys(DATA)[0];
+let answers = {};
+let submitted = false;
+
+function init() {
+  renderTabs();
+  renderQuiz();
+}
+
+function renderTabs() {
+  const bar = document.getElementById('tabBar');
+  bar.innerHTML = '';
+  Object.keys(DATA).forEach(key => {
+    const btn = document.createElement('button');
+    btn.className = 'tab' + (key === currentEx ? ' active' : '');
+    btn.textContent = key;
+    btn.onclick = () => switchExercise(key);
+    bar.appendChild(btn);
+  });
+}
+
+function switchExercise(key) {
+  currentEx = key;
+  answers = {};
+  submitted = false;
+  renderTabs();
+  renderQuiz();
+  document.getElementById('resultsBanner').classList.remove('visible');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function renderQuiz() {
+  const questions = DATA[currentEx];
+  updateStats();
+  const area = document.getElementById('questionsArea');
+  area.innerHTML = '';
+
+  questions.forEach((item, idx) => {
+    const card = document.createElement('div');
+    card.className = 'question-card';
+    card.id = 'card-' + idx;
+    card.style.animationDelay = (idx * 0.04) + 's';
+
+    card.innerHTML = `
+      <div class="q-header">
+        <div class="q-number" id="qnum-${idx}">${idx + 1}</div>
+        <div class="q-text">${item.q}</div>
+      </div>
+      <div class="options" id="opts-${idx}"></div>
+      <div class="feedback-pill" id="fb-${idx}"></div>
+    `;
+
+    area.appendChild(card);
+
+    const optsEl = card.querySelector('.options');
+    item.opts.forEach((opt, oi) => {
+      const btn = document.createElement('button');
+      btn.className = 'option-btn';
+      btn.id = `opt-${idx}-${oi}`;
+      btn.innerHTML = `
+        <span class="opt-label">${LABELS[oi]}</span>
+        <span class="opt-text">${opt}</span>
+        <span class="opt-icon"></span>
+      `;
+      btn.onclick = () => selectAnswer(idx, oi);
+      optsEl.appendChild(btn);
+    });
+  });
+
+  document.getElementById('submitBtn').disabled = true;
+  document.getElementById('submitBtn').textContent = 'Check Answers';
+}
+
+function selectAnswer(qIdx, optIdx) {
+  if (submitted) return;
+  const questions = DATA[currentEx];
+  answers[qIdx] = optIdx;
+
+  // Deselect all in this question
+  questions[qIdx].opts.forEach((_, oi) => {
+    const btn = document.getElementById(`opt-${qIdx}-${oi}`);
+    btn.classList.remove('selected');
+  });
+
+  // Select chosen
+  document.getElementById(`opt-${qIdx}-${optIdx}`).classList.add('selected');
+
+  updateStats();
+
+  // Enable submit if any answered
+  const submitBtn = document.getElementById('submitBtn');
+  submitBtn.disabled = false;
+}
+
+function updateStats() {
+  const questions = DATA[currentEx];
+  const total = questions.length;
+  const answered = Object.keys(answers).length;
+  const remaining = total - answered;
+
+  document.getElementById('totalCount').textContent = total;
+  document.getElementById('answeredCount').textContent = answered;
+  document.getElementById('remainingCount').textContent = remaining;
+  document.getElementById('progressFill').style.width = (total ? (answered / total * 100) : 0) + '%';
+}
+
+function submitQuiz() {
+  submitted = true;
+  const questions = DATA[currentEx];
+  let correct = 0;
+
+  questions.forEach((item, idx) => {
+    const card = document.getElementById('card-' + idx);
+    const chosen = answers[idx];
+    const isCorrect = chosen === item.a;
+
+    if (chosen !== undefined && isCorrect) correct++;
+
+    card.classList.remove('correct', 'incorrect');
+
+    item.opts.forEach((_, oi) => {
+      const btn = document.getElementById(`opt-${idx}-${oi}`);
+      btn.disabled = true;
+      btn.classList.remove('selected');
+      btn.classList.add('show-result');
+
+      const icon = btn.querySelector('.opt-icon');
+      if (oi === item.a) {
+        btn.classList.add('is-correct');
+        icon.textContent = '✓';
+      } else if (oi === chosen && chosen !== item.a) {
+        btn.classList.add('is-wrong');
+        icon.textContent = '✗';
+      }
+    });
+
+    // Card state
+    if (chosen !== undefined) {
+      card.classList.add(isCorrect ? 'correct' : 'incorrect');
+      const fb = document.getElementById('fb-' + idx);
+      fb.textContent = isCorrect ? '✓ Correct!' : '✗ Incorrect — see the highlighted answer';
+      fb.className = 'feedback-pill ' + (isCorrect ? 'correct' : 'incorrect');
+      setTimeout(() => fb.classList.add('show'), 50 + idx * 20);
+    } else {
+      // Not answered — highlight correct
+      const fb = document.getElementById('fb-' + idx);
+      fb.textContent = '⚠ Not answered';
+      fb.className = 'feedback-pill incorrect';
+      fb.style.color = 'var(--warning)';
+      fb.style.background = 'rgba(251,191,36,0.1)';
+      setTimeout(() => fb.classList.add('show'), 50 + idx * 20);
+    }
+  });
+
+  // Results banner
+  const pct = Math.round((correct / questions.length) * 100);
+  const banner = document.getElementById('resultsBanner');
+  document.getElementById('resultsScore').textContent = pct + '%';
+  document.getElementById('resultsScore').style.color = pct >= 80 ? 'var(--success)' : pct >= 60 ? 'var(--warning)' : 'var(--danger)';
+  document.getElementById('resCorrect').textContent = correct;
+  document.getElementById('resWrong').textContent = questions.length - correct;
+  banner.classList.add('visible');
+
+  document.getElementById('submitBtn').textContent = '✓ Submitted';
+  document.getElementById('submitBtn').disabled = true;
+
+  if (pct >= 80) launchConfetti();
+
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function resetQuiz() {
+  answers = {};
+  submitted = false;
+  document.getElementById('resultsBanner').classList.remove('visible');
+  renderQuiz();
+}
+
+// Confetti
+function launchConfetti() {
+  const canvas = document.getElementById('confetti-canvas');
+  const ctx = canvas.getContext('2d');
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+
+  const pieces = Array.from({ length: 120 }, () => ({
+    x: Math.random() * canvas.width,
+    y: -10,
+    r: Math.random() * 6 + 4,
+    d: Math.random() * 3 + 1,
+    color: ['#7c6af7','#a78bfa','#4ade80','#fbbf24','#f472b6','#38bdf8'][Math.floor(Math.random()*6)],
+    tilt: Math.random() * 10 - 5,
+    tiltSpeed: Math.random() * 0.1 + 0.05,
+    angle: 0
+  }));
+
+  let frame;
+  function draw() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    pieces.forEach((p, i) => {
+      p.y += p.d + 1;
+      p.angle += p.tiltSpeed;
+      p.tilt = Math.sin(p.angle) * 12;
+      ctx.beginPath();
+      ctx.lineWidth = p.r;
+      ctx.strokeStyle = p.color;
+      ctx.moveTo(p.x + p.tilt, p.y);
+      ctx.lineTo(p.x + p.tilt + p.r * 0.8, p.y + p.r * 0.8);
+      ctx.stroke();
+      if (p.y > canvas.height) {
+        pieces[i] = { ...pieces[i], x: Math.random() * canvas.width, y: -10 };
+      }
+    });
+    frame = requestAnimationFrame(draw);
+    setTimeout(() => { cancelAnimationFrame(frame); ctx.clearRect(0,0,canvas.width,canvas.height); }, 3500);
+  }
+  draw();
+}
+
+init();
+</script>
+</body>
+</html>
